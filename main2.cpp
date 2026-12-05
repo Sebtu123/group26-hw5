@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <stdlib.h>
 #include <assert.h>
@@ -26,7 +25,6 @@ void test_Bob_shoots(void);
 void test_Charlie_shoots(void);
 void test_Aaron_shoots2(void);
 
-// ---------------- YOUR CORE FUNCTIONS ----------------
 
 bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive) {
     return (A_alive + B_alive + C_alive) >= 2;
@@ -76,7 +74,6 @@ void Aaron_shoots2(bool& B_alive, bool& C_alive) {
     }
 }
 
-// ---------------- YOUR PARTNER'S ORIGINAL TEST DRIVERS ----------------
 
 void test_at_least_two_alive(void) {
     cout << "Unit Testing 1: Function - at_least_two_alive()\n";
@@ -230,7 +227,7 @@ void test_Aaron_shoots2(void) {
     cout << "Case passed ...\n\n";
 }
 
-// ---------------- STRATEGY 1 SIMULATION ----------------
+// STRATEGY 1 SIMULATION
 
 void simulate_strategy1(int& Aaron_wins, int& Bob_wins, int& Charlie_wins) {
     Aaron_wins = 0;
@@ -263,7 +260,7 @@ void simulate_strategy1(int& Aaron_wins, int& Bob_wins, int& Charlie_wins) {
     }
 }
 
-// ---------------- STRATEGY 2 SIMULATION ----------------
+// STRATEGY 2 SIMULATION
 
 void simulate_strategy2(int& Aaron_wins, int& Bob_wins, int& Charlie_wins) {
     Aaron_wins = 0;
@@ -296,7 +293,7 @@ void simulate_strategy2(int& Aaron_wins, int& Bob_wins, int& Charlie_wins) {
     }
 }
 
-// ---------------- MAIN ----------------
+// MAIN
 
 int main() {
     srand(time(0));
@@ -312,10 +309,8 @@ int main() {
     int A1, B1, C1;
     int A2, B2, C2;
 
+    cout << "Ready to test strategy 1 (run " << TOTAL_RUNS << " times):\n";
     simulate_strategy1(A1, B1, C1);
-    simulate_strategy2(A2, B2, C2);
-
-    cout << "\nStrategy 1 results:\n";
     cout << "Aaron won " << A1 << "/" << TOTAL_RUNS
          << " duels or " << (100.0 * A1 / TOTAL_RUNS) << "%\n";
     cout << "Bob won " << B1 << "/" << TOTAL_RUNS
@@ -323,7 +318,8 @@ int main() {
     cout << "Charlie won " << C1 << "/" << TOTAL_RUNS
          << " duels or " << (100.0 * C1 / TOTAL_RUNS) << "%\n";
 
-    cout << "\nStrategy 2 results:\n";
+    cout << "Ready to test strategy 2 (run " << TOTAL_RUNS << " times):\n";
+    simulate_strategy2(A2, B2, C2);
     cout << "Aaron won " << A2 << "/" << TOTAL_RUNS
          << " duels or " << (100.0 * A2 / TOTAL_RUNS) << "%\n";
     cout << "Bob won " << B2 << "/" << TOTAL_RUNS
